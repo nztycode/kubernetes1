@@ -1,0 +1,21 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: nas-nginx-deployment
+  namespace: nzty-eks-activity 
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: nginx
+  template:
+    metadata:
+      labels:
+        app: nginx
+    spec:
+      serviceAccountName: nas-nginx-service-account
+      containers:
+      - name: nginx
+        image: nginx:latest
+        ports:
+        - containerPort: 80
